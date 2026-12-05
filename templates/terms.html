@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+
+{% block title %}Terms &amp; Conditions — Spendly{% endblock %}
+
+{% block meta_description %}Read the Terms &amp; Conditions for using Spendly, the personal expense tracker. Learn about your account, your data, acceptable use and our responsibilities.{% endblock %}
+
+{% block content %}
+
+<section class="legal-section">
+    <article class="legal-container">
+
+        <header class="legal-header">
+            <div class="legal-badge">Legal</div>
+            <h1 class="legal-title">Terms &amp; Conditions</h1>
+            <p class="legal-updated">Last updated: <time datetime="2026-12-05">5 December 2026</time></p>
+            <p class="legal-intro">
+                These Terms &amp; Conditions (“Terms”) govern your use of Spendly, a personal
+                expense tracking service. By creating an account or using Spendly, you agree
+                to these Terms. If you do not agree, please do not use the service.
+            </p>
+        </header>
+
+        <nav class="legal-toc" aria-labelledby="terms-toc-title">
+            <p class="legal-toc-title" id="terms-toc-title">On this page</p>
+            <ol>
+                <li><a href="#about">About Spendly</a></li>
+                <li><a href="#eligibility">Eligibility</a></li>
+                <li><a href="#account">Your account</a></li>
+                <li><a href="#acceptable-use">Acceptable use</a></li>
+                <li><a href="#your-content">Your content and data</a></li>
+                <li><a href="#no-advice">No financial advice</a></li>
+                <li><a href="#availability">Service availability</a></li>
+                <li><a href="#liability">Limitation of liability</a></li>
+                <li><a href="#termination">Termination</a></li>
+                <li><a href="#changes">Changes to these Terms</a></li>
+                <li><a href="#law">Governing law</a></li>
+                <li><a href="#contact">Contact us</a></li>
+            </ol>
+        </nav>
+
+        <div class="legal-body">
+
+            <section id="about">
+                <h2>1. About Spendly</h2>
+                <p>
+                    Spendly lets you record your personal expenses, organise them by category
+                    and date, and view summaries of your spending. Spendly is a record-keeping
+                    tool only. It does not connect to your bank, move money or process payments.
+                </p>
+            </section>
+
+            <section id="eligibility">
+                <h2>2. Eligibility</h2>
+                <p>
+                    You must be at least 18 years old, or the age of majority where you live,
+                    to create an account. By using Spendly, you confirm that you meet this
+                    requirement and that the information you give us is accurate.
+                </p>
+            </section>
+
+            <section id="account">
+                <h2>3. Your account</h2>
+                <p>To use most features you need to register with your name, email address and a password. You agree to:</p>
+                <ul>
+                    <li>Keep your password confidential and not share your account with anyone.</li>
+                    <li>Keep your account details accurate and up to date.</li>
+                    <li>Tell us promptly if you believe someone has accessed your account without permission.</li>
+                </ul>
+                <p>You are responsible for all activity that takes place under your account.</p>
+            </section>
+
+            <section id="acceptable-use">
+                <h2>4. Acceptable use</h2>
+                <p>When using Spendly, you agree not to:</p>
+                <ul>
+                    <li>Break any applicable law or regulation.</li>
+                    <li>Try to gain unauthorised access to the service, other accounts or our systems.</li>
+                    <li>Interfere with or disrupt the service, for example by uploading malicious code or sending excessive automated requests.</li>
+                    <li>Copy, resell or reverse engineer any part of the service, except where the law allows it.</li>
+                    <li>Use the service to store content that is unlawful, harmful or infringes anyone else’s rights.</li>
+                </ul>
+            </section>
+
+            <section id="your-content">
+                <h2>5. Your content and data</h2>
+                <p>
+                    The expenses, categories, notes and other information you add to Spendly
+                    belong to you. You give us permission to store and process that information
+                    only so we can provide the service to you.
+                </p>
+                <p>
+                    How we collect, use and protect your personal information is explained in our
+                    <a href="{{ url_for('privacy') }}">Privacy Policy</a>, which forms part of these Terms.
+                </p>
+            </section>
+
+            <section id="no-advice">
+                <h2>6. No financial advice</h2>
+                <p>
+                    Spendly helps you see and understand your spending. Nothing in Spendly is
+                    financial, tax, investment or legal advice. Summaries are based only on the
+                    information you enter, so their accuracy depends on that information. Please
+                    consult a qualified professional before making financial decisions.
+                </p>
+            </section>
+
+            <section id="availability">
+                <h2>7. Service availability</h2>
+                <p>
+                    We work to keep Spendly available and reliable, but we cannot promise that it
+                    will always be uninterrupted or error-free. We may change, suspend or
+                    discontinue features at any time. Where reasonable, we will give you notice
+                    of significant changes.
+                </p>
+                <p>
+                    We recommend keeping your own copy of any records that are important to you.
+                </p>
+            </section>
+
+            <section id="liability">
+                <h2>8. Limitation of liability</h2>
+                <p>
+                    Spendly is provided “as is” and “as available”. To the fullest extent the law
+                    allows, we are not liable for any indirect, incidental or consequential loss,
+                    or for any loss of data, profits or savings, arising from your use of the service.
+                </p>
+                <p>
+                    Nothing in these Terms limits any liability that cannot be limited under
+                    applicable law.
+                </p>
+            </section>
+
+            <section id="termination">
+                <h2>9. Termination</h2>
+                <p>
+                    You can stop using Spendly and ask us to delete your account at any time.
+                    We may suspend or close your account if you seriously or repeatedly break
+                    these Terms, or if we are required to by law. Sections that by their nature
+                    should continue after termination, such as limitation of liability, will
+                    remain in effect.
+                </p>
+            </section>
+
+            <section id="changes">
+                <h2>10. Changes to these Terms</h2>
+                <p>
+                    We may update these Terms from time to time. When we do, we will change the
+                    “Last updated” date at the top of this page, and for material changes we will
+                    let you know by email or through the app. If you continue to use Spendly after
+                    the changes take effect, you accept the updated Terms.
+                </p>
+            </section>
+
+            <section id="law">
+                <h2>11. Governing law</h2>
+                <p>
+                    These Terms are governed by the laws of India. Any disputes will be subject to
+                    the exclusive jurisdiction of the courts of India.
+                </p>
+            </section>
+
+            <section id="contact">
+                <h2>12. Contact us</h2>
+                <p>
+                    If you have any questions about these Terms, please contact us at
+                    <a href="mailto:support@spendly.example">support@spendly.example</a>.
+                </p>
+            </section>
+
+        </div>
+    </article>
+</section>
+
+{% endblock %}

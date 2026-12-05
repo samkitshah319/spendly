@@ -22,6 +22,16 @@ def login():
     return render_template("login.html")
 
 
+@app.route("/terms-and-conditions")
+def terms():
+    return render_template("terms.html")
+
+
+@app.route("/privacy-policy")
+def privacy():
+    return render_template("privacy.html")
+
+
 # ------------------------------------------------------------------ #
 # Placeholder routes — students will implement these                  #
 # ------------------------------------------------------------------ #
