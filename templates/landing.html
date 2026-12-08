@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Spendly — Track Every Rupee{% endblock %}
+{% block title %}Spendly — Take Control of Your Money{% endblock %}
 
 {% block content %}
 
@@ -8,75 +8,130 @@
     <div class="hero-inner">
         <div class="hero-badge">Personal Finance Tracker</div>
         <h1 class="hero-title">
-            Know where your<br>
-            <em>money goes</em>
+            Take control of<br>
+            your <em>money</em>
         </h1>
-        <p class="hero-subtitle">
-            Log expenses, understand your spending patterns,
-            and take control of your financial life —
-            one transaction at a time.
-        </p>
+        <p class="hero-subtitle">Track spending and build better habits.</p>
         <div class="hero-actions">
-            <a href="{{ url_for('register') }}" class="btn-primary">Start tracking free</a>
-            <a href="{{ url_for('login') }}" class="btn-ghost">Sign in</a>
+            <a href="{{ url_for('register') }}" class="btn-primary btn-lg">
+                Start free
+                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#features" class="btn-ghost btn-lg">
+                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z" class="fill"/></svg>
+                See demo
+            </a>
         </div>
     </div>
-    <div class="hero-visual">
-        <div class="mock-card">
-            <div class="mock-card-header">
-                <span class="mock-label">March 2026</span>
-                <span class="mock-total">₹12,450</span>
-            </div>
-            <div class="mock-bars">
-                <div class="mock-bar-row">
-                    <span class="mock-cat">Bills</span>
-                    <div class="mock-bar-track">
-                        <div class="mock-bar" style="width: 72%"></div>
+
+    <div class="hero-visual" aria-hidden="true">
+        <div class="hero-blob hero-blob-1"></div>
+        <div class="hero-blob hero-blob-2"></div>
+
+        <div class="dash">
+            <aside class="dash-side">
+                <div class="dash-brand"><span class="brand-icon">◈</span> Spendly</div>
+                <ul class="dash-nav">
+                    <li class="active">
+                        <svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+                        Dashboard
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>
+                        Transactions
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+                        Budgets
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24"><path d="M5 20v-5M10 20V9M15 20v-8M20 20V5"/></svg>
+                        Reports
+                    </li>
+                </ul>
+            </aside>
+
+            <div class="dash-main">
+                <div class="dash-top">
+                    <div>
+                        <p class="dash-label">Total Spending</p>
+                        <p class="dash-total">₹12,450</p>
+                        <p class="dash-delta">
+                            <svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+                            <strong>12%</strong> vs Feb (₹14,200)
+                        </p>
                     </div>
-                    <span class="mock-amt">₹4,500</span>
+                    <div class="dash-month">
+                        <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
+                        Mar 2026
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg>
+                    </div>
                 </div>
-                <div class="mock-bar-row">
-                    <span class="mock-cat">Food</span>
-                    <div class="mock-bar-track">
-                        <div class="mock-bar mock-bar-2" style="width: 52%"></div>
+
+                <div class="dash-breakdown">
+                    <div class="donut">
+                        <div class="donut-center">
+                            <span class="donut-amt">₹12,450</span>
+                            <span class="donut-lbl">Total</span>
+                        </div>
                     </div>
-                    <span class="mock-amt">₹3,200</span>
-                </div>
-                <div class="mock-bar-row">
-                    <span class="mock-cat">Health</span>
-                    <div class="mock-bar-track">
-                        <div class="mock-bar mock-bar-3" style="width: 33%"></div>
-                    </div>
-                    <span class="mock-amt">₹2,050</span>
-                </div>
-                <div class="mock-bar-row">
-                    <span class="mock-cat">Transport</span>
-                    <div class="mock-bar-track">
-                        <div class="mock-bar mock-bar-4" style="width: 28%"></div>
-                    </div>
-                    <span class="mock-amt">₹1,800</span>
+                    <ul class="dash-legend">
+                        <li><span class="dot dot-1"></span><span class="cat">Bills</span><span class="pct">36%</span><span class="amt">₹4,500</span></li>
+                        <li><span class="dot dot-2"></span><span class="cat">Food</span><span class="pct">26%</span><span class="amt">₹3,200</span></li>
+                        <li><span class="dot dot-3"></span><span class="cat">Health</span><span class="pct">16%</span><span class="amt">₹2,050</span></li>
+                        <li><span class="dot dot-4"></span><span class="cat">Transport</span><span class="pct">14%</span><span class="amt">₹1,800</span></li>
+                    </ul>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<section class="features">
+<section class="trust-strip" aria-label="Highlights">
+    <div class="trust-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+        Track spending
+    </div>
+    <span class="trust-sep" aria-hidden="true"></span>
+    <div class="trust-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l7-7"/></svg>
+        Build better habits
+    </div>
+    <span class="trust-sep" aria-hidden="true"></span>
+    <div class="trust-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        Your data stays private
+    </div>
+</section>
+
+<section class="features" id="features">
     <div class="features-inner">
         <div class="feature-card">
-            <div class="feature-icon">₹</div>
-            <h3 class="feature-title">Log expenses instantly</h3>
-            <p class="feature-body">Add any expense in seconds. Category, amount, date, description — all in one simple form.</p>
+            <div class="feature-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>
+            </div>
+            <div>
+                <h3 class="feature-title">Automatic tracking</h3>
+                <p class="feature-body">Your expenses in one place.</p>
+            </div>
         </div>
         <div class="feature-card">
-            <div class="feature-icon">◎</div>
-            <h3 class="feature-title">Understand your patterns</h3>
-            <p class="feature-body">See exactly where your money goes with category breakdowns and monthly summaries.</p>
+            <div class="feature-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
+            </div>
+            <div>
+                <h3 class="feature-title">Smart budgets</h3>
+                <p class="feature-body">Stay on track, effortlessly.</p>
+            </div>
         </div>
         <div class="feature-card">
-            <div class="feature-icon">◷</div>
-            <h3 class="feature-title">Filter by time period</h3>
-            <p class="feature-body">View your spending for any date range — last week, last month, or a custom period.</p>
+            <div class="feature-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="bars"><path d="M6 20v-6M12 20V8M18 20V4"/></svg>
+            </div>
+            <div>
+                <h3 class="feature-title">Simple insights</h3>
+                <p class="feature-body">See what matters.</p>
+            </div>
         </div>
     </div>
 </section>
@@ -85,7 +140,7 @@
     <div class="cta-inner">
         <h2 class="cta-title">Ready to take control?</h2>
         <p class="cta-body">Join thousands of people who track their expenses with Spendly.</p>
-        <a href="{{ url_for('register') }}" class="btn-primary">Create free account</a>
+        <a href="{{ url_for('register') }}" class="btn-primary btn-lg">Create free account</a>
     </div>
 </section>
 
