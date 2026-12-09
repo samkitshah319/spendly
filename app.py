@@ -1,8 +1,14 @@
-from flask import Flask, render_template
+import os
+import sqlite3
 
-from database.db import get_db, init_db, seed_db
+from flask import Flask, flash, redirect, render_template, request, url_for
+
+from database.db import create_user, get_user_by_email, init_db, seed_db
 
 app = Flask(__name__)
+# flash() needs a secret key. Set SECRET_KEY in production; the fallback is
+# for local development only.
+app.secret_key = os.environ.get("SECRET_KEY", "dev-only-change-me")
 
 # Make sure the database and demo data exist before any route is used.
 with app.app_context():
@@ -19,14 +25,67 @@ def landing():
     return render_template("landing.html")
 
 
-@app.route("/register")
+DUPLICATE_EMAIL_ERROR = "An account with this email already exists."
+
+
+def validate_registration(name, email, password):
+    """Return the first error message for the form, or None if it is valid."""
+    if not 1 <= len(name) <= 100:
+        return "Please enter your name."
+
+    local, at, domain = email.partition("@")
+    if (
+        not at
+        or "@" in domain
+        or not local
+        or "." not in domain
+        or domain.startswith(".")
+        or domain.endswith(".")
+        or len(email) > 254
+    ):
+        return "Please enter a valid email address."
+
+    if not 8 <= len(password) <= 128:
+        return "Password must be at least 8 characters."
+
+    return None
+
+
+@app.route("/register", methods=["GET", "POST"])
 def register():
-    return render_template("register.html")
+    if request.method == "GET":
+        return render_template("register.html")
+
+    name = request.form.get("name", "").strip()
+    email = request.form.get("email", "").strip().lower()
+    password = request.form.get("password", "")
+
+    def form_error(message, status):
+        # Keep name and email; never send the password back.
+        return render_template(
+            "register.html", error=message, name=name, email=email
+        ), status
+
+    error = validate_registration(name, email, password)
+    if error:
+        return form_error(error, 400)
+
+    if get_user_by_email(email):
+        return form_error(DUPLICATE_EMAIL_ERROR, 409)
+
+    try:
+        create_user(name, email, password)
+    except sqlite3.IntegrityError:
+        # Another sign-up with this email landed between the check and insert.
+        return form_error(DUPLICATE_EMAIL_ERROR, 409)
+
+    flash("Account created — please sign in.")
+    return redirect(url_for("login", email=email))
 
 
 @app.route("/login")
 def login():
-    return render_template("login.html")
+    return render_template("login.html", email=request.args.get("email", ""))
 
 
 @app.route("/terms-and-conditions")
