@@ -59,6 +59,36 @@ def init_db():
         conn.close()
 
 
+def get_user_by_email(email):
+    """Return the user row for this email, or None."""
+    conn = get_db()
+    try:
+        return conn.execute(
+            "SELECT * FROM users WHERE email = ?", (email,)
+        ).fetchone()
+    finally:
+        conn.close()
+
+
+def create_user(name, email, password):
+    """Hash the password, insert the user and return the new id.
+
+    Raises sqlite3.IntegrityError if the email is already registered.
+    """
+    # pbkdf2 to match seed_db(): this Python build's hashlib lacks scrypt.
+    password_hash = generate_password_hash(password, method="pbkdf2:sha256")
+    conn = get_db()
+    try:
+        cursor = conn.execute(
+            "INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)",
+            (name, email, password_hash),
+        )
+        conn.commit()
+        return cursor.lastrowid
+    finally:
+        conn.close()
+
+
 def seed_db():
     """Insert a demo user and 8 sample expenses, only if no users exist yet."""
     conn = get_db()
