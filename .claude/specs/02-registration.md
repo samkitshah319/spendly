@@ -154,12 +154,14 @@ No schema change — the `users` table from Step 1 already has every column need
 
 ---
 
-## 14. Open Questions
+## 14. Decisions
 
-- [ ] Sign the user in right after registering instead of redirecting to `/login`? (Spec says no — sessions arrive in Step 3.)
-- [ ] Add a "Confirm password" field?
-- [ ] Require a T&C checkbox, or is the "By creating an account you agree…" line enough?
-- [ ] Stronger password rules (a number or symbol) beyond 8 characters?
-- [ ] Add CSRF protection now (Flask-WTF, a new package) or in a later hardening step?
-- [ ] Rate-limit sign-ups per IP now, or after deployment?
-- [ ] Tests need their own database: make `DB_PATH` overridable via app config or an environment variable?
+| Question | Decision |
+| --- | --- |
+| Sign the user in right after registering? | No — redirect to `/login`; sessions arrive in Step 3 |
+| "Confirm password" field? | No — keep the 3-field form |
+| T&C consent | Agreement line under the button, no checkbox |
+| Stronger password rules? | No — 8–128 characters only |
+| CSRF protection | Later hardening step; no new package now |
+| Rate-limit sign-ups | Later, after deployment |
+| Test database | Tests point `database.db.DB_PATH` at a temporary file with pytest's `monkeypatch`; no app code change
