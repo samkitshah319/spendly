@@ -1,5 +1,7 @@
+import math
 import os
 import sqlite3
+from datetime import datetime
 from functools import wraps
 
 from flask import (
@@ -186,14 +188,103 @@ def privacy():
 
 
 # ------------------------------------------------------------------ #
-# Placeholder routes — students will implement these                  #
+# Template filters                                                    #
 # ------------------------------------------------------------------ #
+
+@app.template_filter("inr")
+def inr(value):
+    """Format a number as rupees with Indian digit grouping: ₹12,34,567.50."""
+    try:
+        amount = float(value)
+    except (TypeError, ValueError):
+        return ""
+    if not math.isfinite(amount):
+        return ""
+
+    sign = "-" if amount < 0 else ""
+    whole, fraction = f"{abs(amount):.2f}".split(".")
+    if len(whole) > 3:
+        # Last three digits stay together; the rest are grouped in pairs.
+        head, tail = whole[:-3], whole[-3:]
+        groups = []
+        while len(head) > 2:
+            groups.insert(0, head[-2:])
+            head = head[:-2]
+        if head:
+            groups.insert(0, head)
+        whole = ",".join(groups + [tail])
+    return f"{sign}₹{whole}.{fraction}"
+
+
+# ------------------------------------------------------------------ #
+# Profile                                                             #
+# ------------------------------------------------------------------ #
+
+def profile_user(user):
+    """What the account card and greeting need, from a users row."""
+    name = user["name"]
+    words = name.split()
+    try:
+        joined = datetime.strptime(user["created_at"][:10], "%Y-%m-%d")
+        member_since = joined.strftime("%b %Y")
+    except (TypeError, ValueError):
+        member_since = ""
+    return {
+        "name": name,
+        "first_name": words[0] if words else name,
+        "initials": "".join(word[0] for word in words[:2]).upper(),
+        "email": user["email"],
+        "member_since": member_since,
+    }
+
+
+# Spending data is hardcoded in Step 4 (it mirrors the seeded demo user).
+# Step 5 replaces it with database queries for g.user; the template
+# already expects these exact shapes.
+PROFILE_STATS = {
+    "total": 256.64,
+    "count": 8,
+    "top_category": "Bills",
+    "top_category_slug": "bills",
+    "top_category_total": 85.00,
+}
+
+PROFILE_TRANSACTIONS = [
+    {"date": "8 Dec 2026", "description": "Weekly groceries — vegetables, milk and staples from the local market", "category": "Food", "slug": "food", "amount": 58.30},
+    {"date": "7 Dec 2026", "description": "Stationery", "category": "Other", "slug": "other", "amount": 7.20},
+    {"date": "6 Dec 2026", "description": "New shoes", "category": "Shopping", "slug": "shopping", "amount": 49.90},
+    {"date": "5 Dec 2026", "description": "Movie night", "category": "Entertainment", "slug": "entertainment", "amount": 15.00},
+    {"date": "4 Dec 2026", "description": "Pharmacy", "category": "Health", "slug": "health", "amount": 24.99},
+    {"date": "3 Dec 2026", "description": "Electricity bill", "category": "Bills", "slug": "bills", "amount": 85.00},
+]
+
+# Biggest first; percentages are rounded shares of PROFILE_STATS["total"].
+PROFILE_CATEGORIES = [
+    {"name": "Bills", "slug": "bills", "total": 85.00, "percent": 33},
+    {"name": "Food", "slug": "food", "total": 70.80, "percent": 28},
+    {"name": "Shopping", "slug": "shopping", "total": 49.90, "percent": 19},
+    {"name": "Health", "slug": "health", "total": 24.99, "percent": 10},
+    {"name": "Entertainment", "slug": "entertainment", "total": 15.00, "percent": 6},
+    {"name": "Other", "slug": "other", "total": 7.20, "percent": 3},
+    {"name": "Transport", "slug": "transport", "total": 3.75, "percent": 1},
+]
+
 
 @app.route("/profile")
 @login_required
 def profile():
-    return "Profile page — coming in Step 4"
+    return render_template(
+        "profile.html",
+        user=profile_user(g.user),
+        stats=PROFILE_STATS,
+        transactions=PROFILE_TRANSACTIONS,
+        categories=PROFILE_CATEGORIES,
+    )
 
+
+# ------------------------------------------------------------------ #
+# Placeholder routes — students will implement these                  #
+# ------------------------------------------------------------------ #
 
 @app.route("/expenses/add")
 @login_required
