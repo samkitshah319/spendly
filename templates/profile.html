@@ -35,10 +35,14 @@
                     <div class="profile-stat">
                         <p class="profile-stat-label">Top category</p>
                         <p class="profile-stat-value">{{ stats.top_category }}</p>
+                        {% if stats.count %}
                         <p class="profile-stat-note">
                             <span class="cat-dot cat-{{ stats.top_category_slug }}" aria-hidden="true"></span>
                             {{ stats.top_category_total | inr }} spent
                         </p>
+                        {% else %}
+                        <p class="profile-stat-note">Nothing yet</p>
+                        {% endif %}
                     </div>
                 </section>
 
@@ -46,7 +50,9 @@
                     <div class="profile-card-head">
                         <div>
                             <h2 id="history-heading" class="profile-card-title">Transaction history</h2>
-                            <p class="profile-card-sub">Your {{ transactions | length }} most recent expenses</p>
+                            <p class="profile-card-sub">
+                                {% if transactions %}Your {{ transactions | length }} most recent expenses{% else %}No expenses logged yet{% endif %}
+                            </p>
                         </div>
                         <a href="{{ url_for('add_expense') }}" class="btn-primary profile-add">
                             <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
@@ -54,6 +60,7 @@
                         </a>
                     </div>
 
+                    {% if transactions %}
                     <table class="profile-table">
                         <colgroup>
                             <col class="col-date">
@@ -84,6 +91,12 @@
                             {% endfor %}
                         </tbody>
                     </table>
+                    {% else %}
+                    <div class="profile-empty">
+                        <p>No expenses yet. Log your first one to see it here.</p>
+                        <a href="{{ url_for('add_expense') }}" class="btn-primary">Add your first expense</a>
+                    </div>
+                    {% endif %}
                 </section>
 
             </div>
@@ -112,6 +125,7 @@
 
                 <section class="profile-card profile-categories" aria-labelledby="categories-heading">
                     <h2 id="categories-heading" class="profile-card-title">By category</h2>
+                    {% if categories %}
                     <ul class="profile-legend">
                         {% for c in categories %}
                         <li class="cat-{{ c.slug }}">
@@ -124,6 +138,9 @@
                         </li>
                         {% endfor %}
                     </ul>
+                    {% else %}
+                    <p class="profile-empty-note">Nothing to break down yet.</p>
+                    {% endif %}
                 </section>
 
             </aside>

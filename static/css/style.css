@@ -1216,6 +1216,26 @@ a { color: inherit; text-decoration: none; }
     font-variant-numeric: tabular-nums;
 }
 
+/* Empty states (user has no expenses yet) */
+
+.profile-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 2.5rem 1.5rem;
+    background: var(--paper-warm);
+    border-radius: var(--radius-sm);
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+}
+
+.profile-empty-note {
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+}
+
 /* <progress> instead of a div with an inline width. */
 .profile-bar {
     grid-column: 1 / -1;
