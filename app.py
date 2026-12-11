@@ -17,7 +17,11 @@ from flask import (
 from werkzeug.security import check_password_hash
 
 from database.db import (
+    CATEGORIES,
     create_user,
+    get_category_totals,
+    get_expense_summary,
+    get_recent_expenses,
     get_user_by_email,
     get_user_by_id,
     init_db,
@@ -238,47 +242,71 @@ def profile_user(user):
     }
 
 
-# Spending data is hardcoded in Step 4 (it mirrors the seeded demo user).
-# Step 5 replaces it with database queries for g.user; the template
-# already expects these exact shapes.
-PROFILE_STATS = {
-    "total": 256.64,
-    "count": 8,
-    "top_category": "Bills",
-    "top_category_slug": "bills",
-    "top_category_total": 85.00,
-}
+def category_slug(name):
+    """CSS class suffix for a category; anything unknown is styled as Other."""
+    return name.lower() if name in CATEGORIES else "other"
 
-PROFILE_TRANSACTIONS = [
-    {"date": "8 Dec 2026", "description": "Weekly groceries — vegetables, milk and staples from the local market", "category": "Food", "slug": "food", "amount": 58.30},
-    {"date": "7 Dec 2026", "description": "Stationery", "category": "Other", "slug": "other", "amount": 7.20},
-    {"date": "6 Dec 2026", "description": "New shoes", "category": "Shopping", "slug": "shopping", "amount": 49.90},
-    {"date": "5 Dec 2026", "description": "Movie night", "category": "Entertainment", "slug": "entertainment", "amount": 15.00},
-    {"date": "4 Dec 2026", "description": "Pharmacy", "category": "Health", "slug": "health", "amount": 24.99},
-    {"date": "3 Dec 2026", "description": "Electricity bill", "category": "Bills", "slug": "bills", "amount": 85.00},
-]
 
-# Biggest first; percentages are rounded shares of PROFILE_STATS["total"].
-PROFILE_CATEGORIES = [
-    {"name": "Bills", "slug": "bills", "total": 85.00, "percent": 33},
-    {"name": "Food", "slug": "food", "total": 70.80, "percent": 28},
-    {"name": "Shopping", "slug": "shopping", "total": 49.90, "percent": 19},
-    {"name": "Health", "slug": "health", "total": 24.99, "percent": 10},
-    {"name": "Entertainment", "slug": "entertainment", "total": 15.00, "percent": 6},
-    {"name": "Other", "slug": "other", "total": 7.20, "percent": 3},
-    {"name": "Transport", "slug": "transport", "total": 3.75, "percent": 1},
-]
+def format_expense_date(value):
+    """'2026-12-08' -> '8 Dec 2026'. Unparseable values are returned as is."""
+    try:
+        d = datetime.strptime(value, "%Y-%m-%d")
+    except (TypeError, ValueError):
+        return value
+    return f"{d.day} {d:%b %Y}"
+
+
+def profile_categories(rows, total):
+    """Category breakdown rows, biggest first, with rounded share of total."""
+    return [
+        {
+            "name": row["category"],
+            "slug": category_slug(row["category"]),
+            "total": round(row["total"], 2),
+            "percent": round(row["total"] / total * 100) if total else 0,
+        }
+        for row in rows
+    ]
+
+
+def profile_stats(summary, categories):
+    """The three summary stat cards."""
+    top = categories[0] if categories else None
+    return {
+        "total": round(summary["total"], 2),
+        "count": summary["count"],
+        "top_category": top["name"] if top else "—",
+        "top_category_slug": top["slug"] if top else "other",
+        "top_category_total": top["total"] if top else 0,
+    }
+
+
+def profile_transactions(rows):
+    """Rows for the transaction history table."""
+    return [
+        {
+            "date": format_expense_date(row["date"]),
+            "description": row["description"] or "—",
+            "category": row["category"],
+            "slug": category_slug(row["category"]),
+            "amount": row["amount"],
+        }
+        for row in rows
+    ]
 
 
 @app.route("/profile")
 @login_required
 def profile():
+    user_id = g.user["id"]
+    summary = get_expense_summary(user_id)
+    categories = profile_categories(get_category_totals(user_id), summary["total"])
     return render_template(
         "profile.html",
         user=profile_user(g.user),
-        stats=PROFILE_STATS,
-        transactions=PROFILE_TRANSACTIONS,
-        categories=PROFILE_CATEGORIES,
+        stats=profile_stats(summary, categories),
+        transactions=profile_transactions(get_recent_expenses(user_id)),
+        categories=categories,
     )
 
 
